@@ -20,5 +20,13 @@ export default [
         banner: "Neublamod/Blockshapes.png",
         creator: "kyle",
         isGitHub: true,
+    },  
+    {
+        name: "Neubla Utilities",
+        description: "Wonderful utility blocks! Created by Blocks from others users.",
+        code: "Utilities/Neublautilities.js",
+        banner: "Neublamod/unknown.svg",
+        creator: "kyle",
+        isGitHub: true,
     }  
 ];

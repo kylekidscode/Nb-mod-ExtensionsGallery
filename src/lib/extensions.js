@@ -49,5 +49,14 @@ export default [
         creator: "kyle",
         isGitHub: true,
         tags: ["time"],
+    },  
+    {
+        name: "10 million Color pallettes",
+        description: "an extension with 100m colors.",
+        code: "100mColors/10m-palettes.js",
+        banner: "Neublamod/10mcolorpallettes.jpg",
+        creator: "kyle",
+        isGitHub: true,
+        tags: ["large", "utility"],
     }  
 ];

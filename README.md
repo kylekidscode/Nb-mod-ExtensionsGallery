@@ -32,7 +32,7 @@ Ideally, this banner / thumbnail should be 600x300 pixels. (may be resized if it
 ### Step 3.
 Add your extension in the `static/extensions` folder.
 
-Open [this link](https://github.com/Snail-IDE/Snail-IDE-ExtensionsGallery/tree/main/static/extensions) in a new tab to open the folder.
+Open [this link](https://github.com/kylekidscode/Nb-mod-ExtensionsGallery/tree/main/static/Extensions) in a new tab to open the folder.
 
 Click `Add File` at the top and click `Create new file`.
 

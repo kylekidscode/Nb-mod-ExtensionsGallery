@@ -60,6 +60,10 @@ export const Tags = [
         name: "Nb",
         alias: "Neublamod",
     },
+    {
+        name: "joke",
+        alias: "Jokes",
+    },
 ];
 
 export function makeDefaultTag() {

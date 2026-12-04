@@ -8,7 +8,7 @@ export default [
     {
         name: "Color Plus",
         description: "Expansion to the Colors extension by jwklong from PenguinMod",
-        code: "colorplus/colorplus.js",
+        code: "Colorplus/colorplus.js",
         banner: "Neublamod/Colorplus.svg",
         creator: "kyle",
         isGitHub: true,

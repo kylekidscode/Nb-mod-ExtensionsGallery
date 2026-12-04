@@ -12,5 +12,13 @@ export default [
         banner: "Neublamod/Colorplus.svg",
         creator: "kyle",
         isGitHub: true,
-    }
+    },
+    {
+        name: "Block Shapes",
+        description: "just shaped blocks",
+        code: "Blocksandshapes/Blockshapes.js",
+        banner: "Neublamod/Blockshapes.png",
+        creator: "kyle",
+        isGitHub: true,
+    }  
 ];

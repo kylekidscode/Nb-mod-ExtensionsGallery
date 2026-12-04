@@ -40,5 +40,14 @@ export default [
         creator: "kyle",
         isGitHub: true,
         tags: ["ai", "Nb"],
+    },  
+    {
+        name: "Timers Expanded",
+        description: "More Timers!.",
+        code: "Timersexpanded/timers.js",
+        banner: "Neublamod/Timersexpanded.jpg",
+        creator: "kyle",
+        isGitHub: true,
+        tags: ["time"],
     }  
 ];

@@ -1,4 +1,4 @@
 # NBmod Extension List
-| Extensions |
+| Extensions | Author |
 | ---- | ---- |
-| [AdmireBlocks](Extensions/AdmireBlocks.js) |
+| [AdmireBlocks](Extensions/AdmireBlocks.js) | [Drannamongtime-MTalt](https://github.com/Drannamongtime-MTalt) |

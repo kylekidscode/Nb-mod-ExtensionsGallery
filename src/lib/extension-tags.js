@@ -56,6 +56,10 @@ export const Tags = [
         name: "small",
         alias: "Small Extensions",
     },
+    {
+        name: "Nb",
+        alias: "Neublamod",
+    },
 ];
 
 export function makeDefaultTag() {

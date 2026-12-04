@@ -12,6 +12,7 @@ export default [
         banner: "Neublamod/Colorplus.svg",
         creator: "kyle",
         isGitHub: true,
+        tags: ["utility"],
     },
     {
         name: "Block Shapes",
@@ -20,6 +21,7 @@ export default [
         banner: "Neublamod/Blockshapes.png",
         creator: "kyle",
         isGitHub: true,
+        tags: ["joke"],
     },  
     {
         name: "Neubla Utilities",
@@ -28,5 +30,6 @@ export default [
         banner: "Neublamod/unknown.svg",
         creator: "kyle",
         isGitHub: true,
+        tags: ["utility"],
     }  
 ];

@@ -30,6 +30,15 @@ export default [
         banner: "Neublamod/unknown.svg",
         creator: "kyle",
         isGitHub: true,
-        tags: ["utility"],
+        tags: ["utility", "Nb"],
+    },  
+    {
+        name: "NeublaGPT",
+        description: "A NebulaMod modification of GaiaGPT / logise1123's Pang AI with more prompts.",
+        code: "NeublaGpt/neublagpt.js",
+        banner: "Neublamod/NbGpt.png",
+        creator: "kyle",
+        isGitHub: true,
+        tags: ["ai", "Nb"],
     }  
 ];

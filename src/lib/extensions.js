@@ -6,12 +6,11 @@
 */
 export default [
     {
-        name: "Rounding+",
-        description: "Expansion to the rounding blocks",
-        code: "CharCoalAfterLife/rounding.js",
-        banner: "CharCoalAfterLife/rounding.png",
-        documentation: "rounding-plus",
-        creator: "CharCoalAfterLife",
+        name: "Color Plus",
+        description: "Expansion to the Colors extension by jwklong from PenguinMod",
+        code: "colorplus/colorplus.js",
+        banner: "Neublamod/Colorplus.svg",
+        creator: "kyle",
         isGitHub: true,
     }
 ];

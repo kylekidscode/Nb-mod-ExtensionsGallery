@@ -4,7 +4,16 @@
         to help copy & pasting work better
         pleas dont remove them :)
 */
-export default [
+export default [  
+    {
+        name: "NeublaMod additions",
+        description: "A simple extension that adds some cool new blocks for NeublaMod (Original from ArkIDE).",
+        code: "NeublaModAdditions/neublamod-additons.js",
+        banner: "Neublamod/banner.svg",
+        creator: "kyle",
+        isGitHub: true,
+        tags: ["utility"],
+    },
     {
         name: "Color Plus",
         description: "Expansion to the Colors extension by jwklong from PenguinMod",

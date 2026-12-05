@@ -70,7 +70,7 @@
     class Extension {
         getInfo() {
             return {
-                "id": "arkide",
+                "id": "Nbmodadditions",
                 "name": "NeublaMod Additions",
                 "color1": "#621682",
                 "blocks": [{

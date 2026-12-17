@@ -30,7 +30,7 @@ class MusicExtension {
     }
     getInfo() {
       return {
-        id: 'sipc.ink.CloudMusic',
+        id: 'CloudMusic',
         name: 'CloudMusic',
         color1: "#4d4d4f",
         blocks: [

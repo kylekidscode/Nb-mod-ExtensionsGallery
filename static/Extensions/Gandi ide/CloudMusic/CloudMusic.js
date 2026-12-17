@@ -1,43 +1,24 @@
-class MusicExtension {
-    constructor(runtime) {
-      this.runtime = runtime;
+(function (Scratch) {
+  'use strict';
+
+  class MusicExtension {
+    constructor() {
       this.audioElement = null;
-      Scratch.translate.setup({
-        zh: {
-          CloudMusic_SearchMusic: '搜索音乐 [name]',
-          CloudMusic_Getmusic: '获取音乐url [id]',
-          CloudMusic_Getlyrics: '获取 [id] 的歌词',
-          CloudMusic_Gettranslatedlyrics: '获取 [id] 的翻译歌词',
-          CloudMusic_getcover: '获取 [id] 的封面',
-          CloudMusic_playmusic: '从 [url] 播放音乐',
-          CloudMusic_Getradiotracks: '获取电台节目 [id]',
-          CloudMusic_WebIDtomusicID: '电台音乐ID转音乐ID [id]',
-          CloudMusic_resumemusic: '播放音乐',
-          CloudMusic_pausemusic: '暂停音乐',
-          CloudMusic_stopmusic: '停止音乐',
-          CloudMusic_jumptotime: '跳转到时间 [time] 秒',
-          CloudMusic_adjustthevolume: '将音量调到 [volume]',
-          CloudMusic_Ismusicplaying: '是否正在播放音乐?',
-          CloudMusic_Getplaytime: '音乐播放时间（秒）',
-          CloudMusic_Getthetotaldurationofmusic: '音乐总时长（秒）',
-          CloudMusic_Getcurrenttimelyrics: '[lyricsText] 在 [currentTime] 时显示',
-          CloudMusic_Getthelineoflyricsatthecurrenttime: '[lyricsText] 在 [currentTime] 时是第几行',
-          CloudMusic_Getthelyricstimeofthefirstfewlines: '[lyricsText] 在 [currentTime] 行时是第几秒',
-          CloudMusic_lyrics: '歌词',
-          CloudMusic_time: '时间'
-        }
-      })
+      this.api = 'https://163.sipc-api.top';
     }
+
     getInfo() {
       return {
-        id: 'CloudMusic',
+        id: 'sipc.ink.CloudMusic',
         name: 'CloudMusic',
-        color1: "#4d4d4f",
+        color1: '#4d4d4f',
+        color2: '#3d3d3f',
+        color3: '#68686b',
         blocks: [
           {
             opcode: 'SearchMusic',
             blockType: Scratch.BlockType.REPORTER,
-            text: Scratch.translate({ id: "CloudMusic_SearchMusic", default: "Search Music [name]" }),
+            text: 'Search music [name]',
             arguments: {
               name: {
                 type: Scratch.ArgumentType.STRING,
@@ -48,7 +29,7 @@ class MusicExtension {
           {
             opcode: 'Getmusic',
             blockType: Scratch.BlockType.REPORTER,
-            text: Scratch.translate({ id: "CloudMusic_Getmusic", default: "Get music url [id]" }),
+            text: 'Get music URL [id]',
             arguments: {
               id: {
                 type: Scratch.ArgumentType.STRING,
@@ -59,7 +40,7 @@ class MusicExtension {
           {
             opcode: 'Getlyrics',
             blockType: Scratch.BlockType.REPORTER,
-            text: Scratch.translate({ id: "CloudMusic_Getlyrics", default: "Get the lyrics of [id]" }),
+            text: 'Get lyrics of [id]',
             arguments: {
               id: {
                 type: Scratch.ArgumentType.STRING,
@@ -70,7 +51,7 @@ class MusicExtension {
           {
             opcode: 'Gettranslatedlyrics',
             blockType: Scratch.BlockType.REPORTER,
-            text: Scratch.translate({ id: "CloudMusic_Gettranslatedlyrics", default: "Get [id]'s translated lyrics" }),
+            text: 'Get translated lyrics [id]',
             arguments: {
               id: {
                 type: Scratch.ArgumentType.STRING,
@@ -81,7 +62,7 @@ class MusicExtension {
           {
             opcode: 'getCover',
             blockType: Scratch.BlockType.REPORTER,
-            text: Scratch.translate({ id: "CloudMusic_getcover", default: "Get the cover of [id]" }),
+            text: 'Get cover of [id]',
             arguments: {
               id: {
                 type: Scratch.ArgumentType.STRING,
@@ -92,7 +73,7 @@ class MusicExtension {
           {
             opcode: 'playMusic',
             blockType: Scratch.BlockType.COMMAND,
-            text: Scratch.translate({ id: "CloudMusic_playmusic", default: "Play music from [url]" }),
+            text: 'Play music from [url]',
             arguments: {
               url: {
                 type: Scratch.ArgumentType.STRING,
@@ -103,7 +84,7 @@ class MusicExtension {
           {
             opcode: 'Getradiotracks',
             blockType: Scratch.BlockType.REPORTER,
-            text: Scratch.translate({ id: "CloudMusic_Getradiotracks", default: "Get radio program [id]" }),
+            text: 'Get radio programs [id]',
             arguments: {
               id: {
                 type: Scratch.ArgumentType.STRING,
@@ -114,7 +95,7 @@ class MusicExtension {
           {
             opcode: 'WebIDtomusicID',
             blockType: Scratch.BlockType.REPORTER,
-            text: Scratch.translate({ id: "CloudMusic_WebIDtomusicID", default: "Radio Music ID to Music ID [id]" }),
+            text: 'Radio music ID to music ID [id]',
             arguments: {
               id: {
                 type: Scratch.ArgumentType.STRING,
@@ -125,22 +106,22 @@ class MusicExtension {
           {
             opcode: 'resumeMusic',
             blockType: Scratch.BlockType.COMMAND,
-            text: Scratch.translate({ id: "CloudMusic_resumemusic", default: "Play Music" })
+            text: 'Play music'
           },
           {
             opcode: 'pauseMusic',
             blockType: Scratch.BlockType.COMMAND,
-            text: Scratch.translate({ id: "CloudMusic_pausemusic", default: "Pause Music" })
+            text: 'Pause music'
           },
           {
             opcode: 'stopMusic',
             blockType: Scratch.BlockType.COMMAND,
-            text: Scratch.translate({ id: "CloudMusic_stopmusic", default: "Stop Music" })
+            text: 'Stop music'
           },
           {
             opcode: 'jumpTotime',
             blockType: Scratch.BlockType.COMMAND,
-            text: Scratch.translate({ id: "CloudMusic_jumptotime", default: "Skip to time [time] seconds" }),
+            text: 'Jump to [time] seconds',
             arguments: {
               time: {
                 type: Scratch.ArgumentType.NUMBER,
@@ -151,7 +132,7 @@ class MusicExtension {
           {
             opcode: 'adjustthevolume',
             blockType: Scratch.BlockType.COMMAND,
-            text: Scratch.translate({ id: "CloudMusic_adjustthevolume", default: "Adjust the volume to [volume]" }),
+            text: 'Set volume to [volume]%',
             arguments: {
               volume: {
                 type: Scratch.ArgumentType.NUMBER,
@@ -162,336 +143,304 @@ class MusicExtension {
           {
             opcode: 'Ismusicplaying',
             blockType: Scratch.BlockType.BOOLEAN,
-            text: Scratch.translate({ id: "CloudMusic_Ismusicplaying", default: "Is music playing?" })
+            text: 'Is music playing?'
           },
           {
             opcode: 'Getplaytime',
             blockType: Scratch.BlockType.REPORTER,
-            text: Scratch.translate({ id: "CloudMusic_Getplaytime", default: "Music play time (sec)" })
+            text: 'Music play time (seconds)'
           },
           {
             opcode: 'Getthetotaldurationofmusic',
             blockType: Scratch.BlockType.REPORTER,
-            text: Scratch.translate({ id: "CloudMusic_Getthetotaldurationofmusic", default: "Current time lyrics (sec)" })
+            text: 'Music total duration (seconds)'
           },
           {
             opcode: 'Getcurrenttimelyrics',
             blockType: Scratch.BlockType.REPORTER,
-            text: Scratch.translate({ id: "CloudMusic_Getcurrenttimelyrics", default: "[lyricsText] is shown at [currentTime]" }),
+            text: '[lyricsText] at [currentTime] seconds',
             arguments: {
               lyricsText: {
                 type: Scratch.ArgumentType.STRING,
-                defaultValue: Scratch.translate({ id: "CloudMusic_lyrics", default: "lyricsText" })
+                defaultValue: '[00:01.00]Hello'
               },
               currentTime: {
                 type: Scratch.ArgumentType.NUMBER,
-                defaultValue: Scratch.translate({ id: "CloudMusic_time", default: "currentTime" })
+                defaultValue: 0
               }
             }
           },
           {
             opcode: 'Getthelineoflyricsatthecurrenttime',
             blockType: Scratch.BlockType.REPORTER,
-            text: Scratch.translate({ id: "CloudMusic_Getthelineoflyricsatthecurrenttime", default: "[lyricsText] is in line at [currentTime]" }),
+            text: 'Line of [lyricsText] at [currentTime] seconds',
             arguments: {
-                lyricsText: {
-                  type: Scratch.ArgumentType.STRING,
-                  defaultValue: Scratch.translate({ id: "CloudMusic_lyrics", default: "lyricsText" })
-                },
-                currentTime: {
-                  type: Scratch.ArgumentType.NUMBER,
-                  defaultValue: Scratch.translate({ id: "CloudMusic_time", default: "currentTime" })
-                }
+              lyricsText: {
+                type: Scratch.ArgumentType.STRING,
+                defaultValue: '[00:01.00]Hello'
+              },
+              currentTime: {
+                type: Scratch.ArgumentType.NUMBER,
+                defaultValue: 0
               }
+            }
           },
           {
             opcode: 'Getthelyricstimeofthefirstfewlines',
             blockType: Scratch.BlockType.REPORTER,
-            text: Scratch.translate({ id: "CloudMusic_Getthelyricstimeofthefirstfewlines", default: "[lyricsText] in [currentTime] line is the first second" }),
+            text: 'Timestamp of line [linenumber] in [lyricsText]',
             arguments: {
-                lyricsText: {
-                  type: Scratch.ArgumentType.STRING,
-                  defaultValue: Scratch.translate({ id: "CloudMusic_lyrics", default: "lyricsText" })
-                },
-                currentTime: {
-                  type: Scratch.ArgumentType.NUMBER,
-                  defaultValue: Scratch.translate({ id: "CloudMusic_time", default: "currentTime" })
-                }
+              linenumber: {
+                type: Scratch.ArgumentType.NUMBER,
+                defaultValue: 1
+              },
+              lyricsText: {
+                type: Scratch.ArgumentType.STRING,
+                defaultValue: '[00:01.00]Hello'
               }
-          },
-        ],
+            }
+          }
+        ]
       };
     }
-    //音乐部分
-    SearchMusic(args) {
-      return new Promise((resolve, reject) => {
-        const url = `https://163.sipc-api.top/search?keywords=${args.name}`;
-        fetch(url)
-          .then(response => response.json())
-          .then(data => {
-            const songs = data.result.songs;
-            function extractSongInfo(songs) {
-              return songs.map(song => {
-                const artists = song.artists;
-                const firstArtistName = artists.length > 0 ? artists[0].name : '';
-                return { id: song.id, name: song.name, artists: firstArtistName };
-              });
-            }
-            const songInfo = extractSongInfo(songs);
-            const songInfoString = JSON.stringify(songInfo);
-            resolve(songInfoString);
-          })
-          .catch(error => {
-            reject(error);
-          });
-      });
+
+    async request(endpoint) {
+      try {
+        const response = await fetch(this.api + endpoint);
+        if (!response.ok) {
+          throw new Error('API request failed: ' + response.status);
+        }
+        return await response.json();
+      } catch (error) {
+        console.error('[CloudMusic]', error);
+        return null;
+      }
     }
-  
-    Getmusic(args) {
-      return new Promise((resolve, reject) => {
-        const url = `https://163.sipc-api.top/song/url?id=${args.id}`;
-        fetch(url)
-          .then(response => response.json())
-          .then(data => {
-            function getMusicUrl(data) {
-              return new Promise((resolve, reject) => {
-                if (data && data.code === 200 && data.data && data.data.length > 0) {
-                  resolve(data.data[0].url.replace(/^http:/, 'https:'));
-                } else {
-                  reject(new Error('Unable to get music download link'));
-                }
-              });
-            }
-            const songInfo = getMusicUrl(data);
-            resolve(songInfo);
-          })
-          .catch(error => {
-            reject(error);
-          });
-      });
+
+    async SearchMusic(args) {
+      const data = await this.request(
+        '/search?keywords=' + encodeURIComponent(args.name)
+      );
+
+      if (!data || !data.result || !data.result.songs) return '[]';
+
+      return JSON.stringify(data.result.songs.map(song => ({
+        id: song.id,
+        name: song.name,
+        artists: (song.artists || []).map(a => a.name).join(', ')
+      })));
     }
-    getCover(args) {
-      return new Promise((resolve, reject) => {
-        const url = `https://163.sipc-api.top/song/detail?ids=${args.id}`;
-        fetch(url)
-          .then(response => response.json())
-          .then(data => {
-            const picUrl = data.songs[0].al.picUrl;
-            resolve(picUrl);
-          })
-          .catch(error => {
-            reject(error);
-          });
-      });
+
+    async Getmusic(args) {
+      const data = await this.request(
+        '/song/url?id=' + encodeURIComponent(args.id)
+      );
+
+      const url = data && data.data && data.data[0] &&
+        data.data[0].url;
+
+      return url ? url.replace(/^http:/, 'https:') : '';
     }
-  
+
+    async Getlyrics(args) {
+      const data = await this.request(
+        '/lyric?id=' + encodeURIComponent(args.id)
+      );
+
+      return data && data.lrc ? data.lrc.lyric || '' : '';
+    }
+
+    async Gettranslatedlyrics(args) {
+      const data = await this.request(
+        '/lyric?id=' + encodeURIComponent(args.id)
+      );
+
+      return data && data.tlyric ? data.tlyric.lyric || '' : '';
+    }
+
+    async getCover(args) {
+      const data = await this.request(
+        '/song/detail?ids=' + encodeURIComponent(args.id)
+      );
+
+      return data && data.songs && data.songs[0] &&
+        data.songs[0].al ? data.songs[0].al.picUrl || '' : '';
+    }
+
     playMusic(args) {
-      const url = args.url;
+      const url = String(args.url || '').trim();
+
+      if (!url) return;
+
+      try {
+        const parsed = new URL(url);
+        if (!['http:', 'https:'].includes(parsed.protocol)) return;
+
+        if (this.audioElement) {
+          this.audioElement.pause();
+          this.audioElement.src = '';
+        }
+
+        this.audioElement = new Audio(url);
+        this.audioElement.play().catch(error => {
+          console.warn('[CloudMusic] Playback failed:', error);
+        });
+      } catch (error) {
+        console.error('[CloudMusic]', error);
+      }
+    }
+
+    async Getradiotracks(args) {
+      const data = await this.request(
+        '/dj/program?rid=' + encodeURIComponent(args.id)
+      );
+
+      if (!data || !data.programs) return '[]';
+
+      return JSON.stringify(data.programs.map(program => ({
+        name: program.mainSong ? program.mainSong.name : '',
+        id: program.mainSong ? program.mainSong.id : ''
+      })));
+    }
+
+    async WebIDtomusicID(args) {
+      const data = await this.request(
+        '/dj/program/detail?id=' + encodeURIComponent(args.id)
+      );
+
+      return data && data.program && data.program.mainSong
+        ? String(data.program.mainSong.id)
+        : '';
+    }
+
+    resumeMusic() {
       if (this.audioElement) {
-        this.audioElement.pause();
+        this.audioElement.play().catch(error => {
+          console.warn('[CloudMusic]', error);
+        });
       }
-  
-      this.audioElement = new Audio(url);
-      this.audioElement.play();
     }
-    Getlyrics(args) {
-      const cacheKey = `lyrics_${args.id}`;
-      const cachedLyrics = localStorage.getItem(cacheKey);
-      if (cachedLyrics) {
-        return Promise.resolve(cachedLyrics);
-      }
-      return new Promise((resolve, reject) => {
-        const url = `https://163.sipc-api.top/lyric?id=${args.id}`;
-        fetch(url)
-          .then(response => response.json())
-          .then(data => {
-            const lrc = data.lrc.lyric;
-            localStorage.setItem(cacheKey, lrc);
-            resolve(lrc);
-          })
-          .catch(error => {
-            reject(error);
-          });
-      });
-    }
-    Gettranslatedlyrics(args) {
-      const cacheKey = `tranlates_lyrics_${args.id}`;
-      const cachedLyrics = localStorage.getItem(cacheKey);
-      if (cachedLyrics) {
-        return Promise.resolve(cachedLyrics);
-      }
-      return new Promise((resolve, reject) => {
-        const url = `https://163.sipc-api.top/lyric?id=${args.id}`;
-        fetch(url)
-          .then(response => response.json())
-          .then(data => {
-            const lrc = data.tlyric.lyric;
-            localStorage.setItem(cacheKey, lrc);
-            resolve(lrc);
-          })
-          .catch(error => {
-            reject(error);
-          });
-      });
-    }
-  
-    //电台部分
-    Getradiotracks(args) {
-      return new Promise((resolve, reject) => {
-        const url = `https://163.sipc-api.top/dj/program?rid=${args.id}`;
-        fetch(url)
-          .then(response => response.json())
-          .then(data => {
-            if (data && data.code === 200 && data.programs && data.programs.length > 0) {
-              const formattedData = data.programs.map(program => ({
-                name: program.mainSong.name,
-                id: program.mainSong.id
-              }));
-              resolve(JSON.stringify(formattedData));
-            } else {
-              reject(new Error('Unable to get station information'));
-            }
-          })
-          .catch(error => {
-            reject(error);
-          });
-      });
-    }
-    WebIDtomusicID(args) {
-      return new Promise((resolve, reject) => {
-        const url = `https://163.sipc-api.top/dj/program/detail?id=${args.id}`;
-        fetch(url)
-          .then(response => response.json())
-          .then(data => {
-            const songId = data.program.mainSong.id;
-            resolve(songId);
-          })
-          .catch(error => {
-            reject(error);
-          });
-      });
-    }
-    //控制部分
+
     pauseMusic() {
       if (this.audioElement) {
         this.audioElement.pause();
       }
     }
-  
-    resumeMusic() {
-      if (this.audioElement) {
-        this.audioElement.play();
-      }
-    }
-  
+
     stopMusic() {
       if (this.audioElement) {
         this.audioElement.pause();
-        this.audioElement = null;
+        this.audioElement.currentTime = 0;
       }
     }
+
     jumpTotime(args) {
-      const time = args.time;
-      if (this.audioElement) {
-        this.audioElement.currentTime = time;
-      }
-    }
-    adjustthevolume(args) {
-      if (this.audioElement) {
-        const volumePercent = args.volume;
-        if (volumePercent >= 0 && volumePercent <= 100) {
-          const volume = volumePercent / 100;
-          this.audioElement.volume = volume;
-        }
-      }
-    }
-    //信息部分
-    Ismusicplaying() {
-      if (this.audioElement) {
-        if (!this.audioElement.paused && !this.audioElement.ended) {
-          return true;
-        } else if (this.audioElement.paused) {
-          return "pause";
+      if (this.audioElement && Number.isFinite(Number(args.time))) {
+        const time = Math.max(0, Number(args.time));
+
+        if (Number.isFinite(this.audioElement.duration)) {
+          this.audioElement.currentTime = Math.min(
+            time,
+            this.audioElement.duration
+          );
         } else {
-          return false;
+          this.audioElement.currentTime = time;
         }
-      } else {
-        return false;
       }
     }
-  
+
+    adjustthevolume(args) {
+      if (!this.audioElement) return;
+
+      const volume = Number(args.volume);
+
+      if (Number.isFinite(volume)) {
+        this.audioElement.volume = Math.max(
+          0,
+          Math.min(100, volume)
+        ) / 100;
+      }
+    }
+
+    Ismusicplaying() {
+      if (!this.audioElement) return false;
+
+      return !this.audioElement.paused &&
+        !this.audioElement.ended;
+    }
+
     Getplaytime() {
-      if (this.audioElement) {
-        return this.audioElement.currentTime;
-      }
-      return 0;
+      return this.audioElement
+        ? this.audioElement.currentTime || 0
+        : 0;
     }
-  
+
     Getthetotaldurationofmusic() {
-      if (this.audioElement) {
-        return this.audioElement.duration;
+      if (!this.audioElement ||
+          !Number.isFinite(this.audioElement.duration)) {
+        return 0;
       }
-      return 0;
+
+      return this.audioElement.duration;
     }
-    Getcurrenttimelyrics(args) {
-      const lines = args.lyricsText.trim().split('\n');
+
+    parseLyrics(text) {
+      const lines = String(text || '').split(/\r?\n/);
       const lyrics = [];
-  
-      for (let line of lines) {
-        const matches = line.match(/\[(\d+):(\d+\.\d+)\](.*)/);
-        if (matches) {
-          const time = parseFloat(matches[1]) * 60 + parseFloat(matches[2]);
-          const text = matches[3].trim();
-          lyrics.push({ time, text });
+
+      for (const line of lines) {
+        const matches = [...line.matchAll(
+          /\[(\d{1,2}):(\d{2}(?:\.\d+)?)\]/g
+        )];
+
+        for (const match of matches) {
+          lyrics.push({
+            time: Number(match[1]) * 60 + Number(match[2]),
+            text: line.replace(/\[\d{1,2}:\d{2}(?:\.\d+)?\]/g, '').trim()
+          });
         }
       }
-  
+
+      return lyrics.sort((a, b) => a.time - b.time);
+    }
+
+    Getcurrenttimelyrics(args) {
+      const lyrics = this.parseLyrics(args.lyricsText);
+
       for (let i = lyrics.length - 1; i >= 0; i--) {
-        const { time, text } = lyrics[i];
-        if (time <= args.currentTime) {
-          return text;
+        if (lyrics[i].time <= Number(args.currentTime)) {
+          return lyrics[i].text;
         }
       }
+
       return '';
     }
-  
+
     Getthelineoflyricsatthecurrenttime(args) {
-      const lines = args.lyricsText.trim().split('\n');
-      const currentTime = args.currentTime;
-  
-      for (let i = lines.length - 1; i >= 0; i--) {
-        const matches = lines[i].match(/\[(\d+):(\d+\.\d+)\](.*)/);
-        if (matches) {
-          const time = parseFloat(matches[1]) * 60 + parseFloat(matches[2]);
-          if (time <= currentTime) {
-            return i + 1;
-          }
+      const lyrics = this.parseLyrics(args.lyricsText);
+
+      for (let i = lyrics.length - 1; i >= 0; i--) {
+        if (lyrics[i].time <= Number(args.currentTime)) {
+          return i + 1;
         }
       }
+
       return 0;
     }
-    Getthelyricstimeofthefirstfewlines(args){
-      const lines = args.lyricsText.trim().split('\n');
-      if (!lines || lines.length === 0) {
-        return '0';
+
+    Getthelyricstimeofthefirstfewlines(args) {
+      const lyrics = this.parseLyrics(args.lyricsText);
+      const index = Math.floor(Number(args.linenumber)) - 1;
+
+      if (!Number.isFinite(index) ||
+          index < 0 ||
+          index >= lyrics.length) {
+        return 0;
       }
-      if (args.linenumber < 0 || args.linenumber >= lines.length) {
-        return '0';
-      }
-      const line = lines[args.linenumber];
-      if (!line) {
-        return '0';
-      }  
-      const matches = line.match(/\[(\d+):(\d+\.\d+)\](.*)/);
-      if (!matches) {
-        return '0';
-      }
-      const minutes = parseFloat(matches[1]);
-      const seconds = parseFloat(matches[2]);
-      if (isNaN(minutes) || isNaN(seconds)) {
-        return '0';
-      }
-      return minutes * 60 + seconds; 
+
+      return lyrics[index].time;
     }
   }
+
   Scratch.extensions.register(new MusicExtension());
+})(Scratch);
